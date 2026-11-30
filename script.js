@@ -6,15 +6,40 @@ const buttonText = submitButton.querySelector(".button-text");
 const buttonLoader = submitButton.querySelector(".button-loader");
 const statusBox = document.querySelector("#form-status");
 
+let isCooldown = false;
+
 function showStatus(message, type) {
   statusBox.textContent = message;
   statusBox.className = `form-status is-visible is-${type}`;
 }
 
 function setLoading(isLoading) {
-  submitButton.disabled = isLoading;
+  submitButton.disabled = isLoading || isCooldown;
   buttonText.hidden = isLoading;
   buttonLoader.hidden = !isLoading;
+}
+
+function startCooldown(seconds = 30) {
+  isCooldown = true;
+  submitButton.disabled = true;
+  buttonText.hidden = false;
+  buttonLoader.hidden = true;
+
+  let remaining = seconds;
+  buttonText.textContent = `Повторная отправка через ${remaining} с`;
+
+  const timerId = setInterval(() => {
+    remaining -= 1;
+
+    if (remaining <= 0) {
+      clearInterval(timerId);
+      isCooldown = false;
+      submitButton.disabled = false;
+      buttonText.textContent = "Отправить сообщение";
+    } else {
+      buttonText.textContent = `Повторная отправка через ${remaining} с`;
+    }
+  }, 1000);
 }
 
 messageField.addEventListener("input", () => {
@@ -23,6 +48,11 @@ messageField.addEventListener("input", () => {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  if (isCooldown) {
+    return;
+  }
+
   statusBox.className = "form-status";
   statusBox.textContent = "";
 
@@ -35,8 +65,10 @@ form.addEventListener("submit", async (event) => {
   const formData = new FormData(form);
   const payload = {
     name: formData.get("name"),
+    group: formData.get("group"),
     email: formData.get("email"),
     phone: formData.get("phone"),
+    topic: formData.get("topic"),
     message: formData.get("message"),
     website: formData.get("website"),
     consent: formData.get("consent") === "on"
@@ -60,9 +92,11 @@ form.addEventListener("submit", async (event) => {
     form.reset();
     messageCounter.textContent = "0 / 1500";
     showStatus(result.message || "Сообщение успешно отправлено.", "success");
+    startCooldown(30);
   } catch (error) {
     showStatus(error.message || "Не удалось отправить сообщение.", "error");
   } finally {
     setLoading(false);
   }
 });
+
