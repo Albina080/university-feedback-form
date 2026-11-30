@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Обратная связь</title>
+  <title>Обратная связь — ИС «Студенческий портал»</title>
   <meta name="description" content="Учебная форма обратной связи с отправкой в Telegram">
   <link rel="stylesheet" href="/style.css">
   <script src="/script.js" defer></script>
@@ -12,15 +12,20 @@
   <main class="page">
     <section class="contact-card" aria-labelledby="contact-title">
       <div class="contact-card__intro">
-        <p class="eyebrow">Облачный портал университета</p>
+        <p class="eyebrow">ИС «Университет обращения»</p>
         <h1 id="contact-title">Форма обратной связи</h1>
-        <p>Заполните поля — сообщение будет проверено и передано администратору сайта.</p>
+        <p>Заполните поля — сообщение будет проверено и передано администратору информационной системы.</p>
 
         <ul class="advantages">
           <li>Проверка данных в браузере и на сервере</li>
           <li>Безопасное хранение токена Telegram</li>
           <li>Публикация по внешнему HTTPS-адресу</li>
         </ul>
+
+        <div class="student-info">
+          <p><strong>Разработчик:</strong> Балабан А. С.</p>
+          <p><strong>Группа:</strong> 4-МД-5</p>
+        </div>
       </div>
 
       <form id="contact-form" class="contact-form" novalidate>
@@ -29,6 +34,13 @@
           <input id="name" name="name" type="text" minlength="2" maxlength="60"
                  autocomplete="name" placeholder="Иван Иванов" required>
           <small>От 2 до 60 символов.</small>
+        </div>
+
+        <div class="field">
+          <label for="group">Номер группы <span aria-hidden="true">*</span></label>
+          <input id="group" name="group" type="text" maxlength="15"
+                 placeholder="4-МД-8" pattern="[0-9]-[А-Яа-яЁёA-Za-z]{2,4}-[0-9]{1,2}" required>
+          <small>Формат: цифра, дефис, буквы, дефис, цифры (например, 4-МД-8).</small>
         </div>
 
         <div class="field">
@@ -43,6 +55,16 @@
                  autocomplete="tel" placeholder="+7 900 000-00-00"
                  pattern="[0-9+() -]{7,25}">
           <small>Необязательное поле.</small>
+        </div>
+
+        <div class="field">
+          <label for="topic">Тема обращения <span aria-hidden="true">*</span></label>
+          <select id="topic" name="topic" required>
+            <option value="" disabled selected>Выберите тему...</option>
+            <option value="Учебный вопрос">Учебный вопрос</option>
+            <option value="Техническая проблема">Техническая проблема</option>
+            <option value="Другое">Другое</option>
+          </select>
         </div>
 
         <div class="field">
