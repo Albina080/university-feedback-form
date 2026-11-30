@@ -1,9 +1,17 @@
 const limits = {
   name: 60,
+  group: 15,
   email: 120,
   phone: 25,
+  topic: 50,
   message: 1500
 };
+
+const ALLOWED_TOPICS = [
+  "Учебный вопрос",
+  "Техническая проблема",
+  "Другое"
+];
 
 function json(data, status = 200) {
   return Response.json(data, {
@@ -28,6 +36,10 @@ function isEmail(value) {
 
 function isPhone(value) {
   return value === "" || /^[0-9+() -]{7,25}$/.test(value);
+}
+
+function isGroup(value) {
+  return /^\d-[А-ЯЁA-Z]{2,4}-\d{1,2}$/.test(value);
 }
 
 export default {
@@ -61,19 +73,27 @@ export default {
     }
 
     const name = normalize(body.name, limits.name);
+    const group = normalize(body.group, limits.group).toUpperCase();
     const email = normalize(body.email, limits.email).toLowerCase();
     const phone = normalize(body.phone, limits.phone);
+    const topic = normalize(body.topic, limits.topic);
     const message = normalize(body.message, limits.message);
     const consent = body.consent === true;
 
     if (name.length < 2) {
       return json({ error: "Имя должно содержать минимум 2 символа." }, 400);
     }
+    if (!isGroup(group)) {
+      return json({ error: "Укажите корректный номер группы (например, 4-МД-8)." }, 400);
+    }
     if (!isEmail(email)) {
       return json({ error: "Укажите корректный адрес электронной почты." }, 400);
     }
     if (!isPhone(phone)) {
       return json({ error: "Проверьте формат телефона." }, 400);
+    }
+    if (!ALLOWED_TOPICS.includes(topic)) {
+      return json({ error: "Выберите корректную тему обращения." }, 400);
     }
     if (message.length < 10) {
       return json({ error: "Сообщение должно содержать минимум 10 символов." }, 400);
@@ -98,7 +118,9 @@ export default {
     const telegramText = [
       "📩 Новое обращение с сайта",
       "",
+      `Тема: ${topic}`,
       `Имя: ${name}`,
+      `Группа: ${group}`,
       `Email: ${email}`,
       `Телефон: ${phone || "не указан"}`,
       "",
@@ -134,3 +156,4 @@ export default {
     return json({ message: "Спасибо! Сообщение отправлено администратору." });
   }
 };
+
