@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --background: #eef3f8;
+  --background: #fdf2f8;
   --surface: #ffffff;
-  --text: #182230;
-  --muted: #617083;
-  --primary: #155eef;
-  --primary-hover: #004eeb;
-  --border: #d7e0ea;
+  --text: #2a1824;
+  --muted: #7a5c6e;
+  --primary: #db2777;
+  --primary-hover: #be185d;
+  --border: #f3d0e3;
   --success-bg: #eaf8ef;
   --success-text: #176b3a;
   --error-bg: #fff0f0;
@@ -22,7 +22,7 @@ body {
   margin: 0;
   min-width: 320px;
   background:
-    radial-gradient(circle at top left, rgba(21, 94, 239, 0.14), transparent 34rem),
+    radial-gradient(circle at top left, rgba(219, 39, 119, 0.14), transparent 34rem),
     var(--background);
   color: var(--text);
 }
@@ -40,15 +40,15 @@ body {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid rgba(215, 224, 234, 0.8);
+  border: 1px solid rgba(243, 208, 227, 0.8);
   border-radius: 24px;
-  box-shadow: 0 24px 70px rgba(31, 48, 74, 0.14);
+  box-shadow: 0 24px 70px rgba(74, 31, 56, 0.14);
 }
 
 .contact-card__intro {
   padding: 56px 46px;
   color: #ffffff;
-  background: linear-gradient(145deg, #0b4ecc, #173d8f);
+  background: linear-gradient(145deg, #db2777, #9d174d);
 }
 
 .eyebrow {
@@ -57,7 +57,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #bcd4ff;
+  color: #fbcfe8;
 }
 
 h1 {
@@ -68,7 +68,7 @@ h1 {
 
 .contact-card__intro > p:not(.eyebrow) {
   margin: 0;
-  color: #dbe7ff;
+  color: #fce7f3;
   line-height: 1.7;
 }
 
@@ -83,7 +83,7 @@ h1 {
 .advantages li {
   position: relative;
   padding-left: 28px;
-  color: #eef4ff;
+  color: #fdf2f8;
   line-height: 1.5;
 }
 
@@ -91,7 +91,7 @@ h1 {
   content: "✓";
   position: absolute;
   left: 0;
-  color: #8fb7ff;
+  color: #f9a8d4;
   font-weight: 800;
 }
 
@@ -128,7 +128,7 @@ textarea {
   border-radius: 12px;
   padding: 13px 14px;
   color: var(--text);
-  background: #fbfcfe;
+  background: #fffbfd;
   font: inherit;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
@@ -143,7 +143,7 @@ input:focus,
 textarea:focus {
   border-color: var(--primary);
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(21, 94, 239, 0.12);
+  box-shadow: 0 0 0 4px rgba(219, 39, 119, 0.12);
 }
 
 input:user-invalid,
@@ -161,7 +161,7 @@ small,
   display: flex;
   align-items: flex-start;
   gap: 11px;
-  color: #445064;
+  color: #5c4453;
   font-size: 0.92rem;
   font-weight: 500;
   line-height: 1.45;
@@ -234,6 +234,12 @@ button:disabled {
   .contact-form {
     padding: 34px 26px;
   }
+
+  .advantages {
+    display: none;
+  }
+}
+
 
   .advantages {
     display: none;
